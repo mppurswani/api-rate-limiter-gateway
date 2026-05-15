@@ -81,6 +81,8 @@ Backend Service
 ### Backend
 - Java
 - Spring Boot
+- Spring Security
+- Spring Data JPA
 
 ### Database
 - PostgreSQL
@@ -92,34 +94,46 @@ Backend Service
 
   
 ## Authentication
-Each client is assigned a unique API key
-API key is validated on every request
-Unauthorized requests are rejected at filter level
+- Each client is assigned a unique API key
+  
+- API key is validated on every request
+  
+- Unauthorized requests are rejected at filter level
 
 
 ### 📊 Metrics
 
 The system tracks:
 
-Total requests per client
-Allowed vs blocked requests
-Rate limit violations
-Request frequency trends
+- Total requests per client
+  
+- Allowed vs blocked requests
+  
+- Rate limit violations
+  
+- Request frequency trends
 
 This helps in monitoring abuse and system load.
 
 ### Key Design Decisions
-Redis used for distributed rate limiting due to atomic operations and low latency
-PostgreSQL used for persistent client storage
-Filter-based authentication ensures early request rejection
-Stateless gateway design for horizontal scalability
+- Redis used for distributed rate limiting due to atomic operations and low latency
+  
+- PostgreSQL used for persistent client storage
+  
+- Filter-based authentication ensures early request rejection
+  
+- Stateless gateway design for horizontal scalability
 
 ## 📈 Future Improvements
-Sliding window rate limiting
-Circuit breaker integration
-Kafka-based logging pipeline
-Admin dashboard for rate limit control
-Kubernetes deployment support
+- Sliding window rate limiting
+  
+- Circuit breaker integration
+  
+- Kafka-based logging pipeline
+  
+- Admin dashboard for rate limit control
+  
+- Kubernetes deployment support
 
 
 📌 Note
